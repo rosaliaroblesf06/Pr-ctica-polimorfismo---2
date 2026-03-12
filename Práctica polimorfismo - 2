@@ -1,0 +1,68 @@
+using System;
+
+class Ave
+{
+    public string nombre;
+
+    public virtual void Volar()
+    {
+        Console.WriteLine("El ave vuela.");
+    }
+
+    public virtual void Comer()
+    {
+        Console.WriteLine("El ave está comiendo.");
+    }
+}
+
+class Paloma : Ave
+{
+    public override void Volar()
+    {
+        Console.WriteLine("La paloma vuela por la ciudad.");
+    }
+}
+
+class Loro : Ave
+{
+    public override void Comer()
+    {
+        Console.WriteLine("El loro come semillas.");
+    }
+}
+
+class Pinguino : Ave
+{
+    public override void Volar()
+    {
+        Console.WriteLine("El pingüino no puede volar.");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Ave ave1 = new Paloma();
+        ave1.nombre = "Paloma";
+        Console.WriteLine(ave1.nombre);
+        ave1.Volar();
+        ave1.Comer();
+
+        Console.WriteLine();
+
+        Ave ave2 = new Loro();
+        ave2.nombre = "Loro";
+        Console.WriteLine(ave2.nombre);
+        ave2.Volar();
+        ave2.Comer();
+
+        Console.WriteLine();
+
+        Ave ave3 = new Pinguino();
+        ave3.nombre = "Pingüino";
+        Console.WriteLine(ave3.nombre);
+        ave3.Volar();
+        ave3.Comer();
+    }
+}
